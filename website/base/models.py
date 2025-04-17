@@ -13,5 +13,5 @@ class Profile(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE, related_name="profile")  # Ensure proper relation
     title = models.CharField(max_length=100)
     role = models.CharField(max_length=100)
-    position = models.CharField(max_length=100)
+    position = models.CharField(max_length=100, blank=True, null=True)
     image = models.ImageField(upload_to='images/')

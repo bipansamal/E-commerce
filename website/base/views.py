@@ -11,7 +11,8 @@ from django.urls import reverse
 from urllib.parse import urlencode
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.hashers import check_password
-
+from django.shortcuts import render, get_object_or_404, redirect
+from .forms import UserEditForm 
 
 
 from . models import About, Profile
@@ -26,7 +27,7 @@ def price(request):
 
 def register(request):
     if request.method == "POST":
-        fullname = request.POST.get("Fullname")
+        fullname = request.POST["Fullname"]
         email = request.POST.get("email")
         password = request.POST.get("password")
         confirm_password = request.POST.get("c-password")
@@ -39,7 +40,7 @@ def register(request):
             messages.error(request, "email already exits")
             return redirect("register")
         
-        user = User.objects.create_user(first_name=fullname,username=email, password=confirm_password)
+        user = User.objects.create_user(first_name=fullname,username=email, password=confirm_password) # using django auth_user
         user.save()
         messages.success(request,"successfully submited")
         login(request,user)
@@ -54,8 +55,8 @@ def user_login(request):
     if request.method == "POST":
         email = request.POST.get("email")
         password = request.POST.get("password")
-        print("Email:", email)
-        print("Password:", password)
+        # print("Email:", email)
+        # print("Password:", password)
         user = authenticate(request, username=email, password=password)
 
         if user is not None:
@@ -69,10 +70,7 @@ def user_login(request):
 
     return render(request, 'base/login.html')
 
-@login_required(login_url='login')
-def dashboard(request):
-    users = User.objects.all()
-    return render(request,"base/admin/dashboard.html",{'users':users})
+
 
 @login_required(login_url='login')
 def user_logout(request):
@@ -201,7 +199,40 @@ def change_password(request):
                   
     return render(request,'base/change_password.html')
     
-@login_required(login_url='login')
+# @login_required(login_url='login')
+# def profile(request):
+#     if request.method == 'POST':
+#         title = request.POST.get('title')
+#         position = request.POST.get('position')
+#         role = request.POST.get('role')
+#         image = request.FILES.get('image')
+
+#         if image:
+#             image_directory = os.path.join(settings.MEDIA_ROOT, "images")
+
+#             # Ensure the directory exists
+#             if not os.path.exists(image_directory):
+#                 os.makedirs(image_directory)
+
+#             image_path = os.path.join(image_directory, image.name)
+            
+#             # Save the file manually
+#             with open(image_path, "wb+") as destination:
+#                 for chunk in image.chunks():
+#                     destination.write(chunk)
+            
+#             profile = Profile(title=title, position=position, role=role, user_id=request.user.id, image=f"images/{image.name}")
+#             profile.save()
+
+#         messages.success(request,'Profile created Successfully')
+#         return redirect('profile')
+#     return render(request,'base/admin/profile.html')
+
+
+
+
+
+
 def profile(request):
     if request.method == 'POST':
         title = request.POST.get('title')
@@ -212,24 +243,53 @@ def profile(request):
         if image:
             image_directory = os.path.join(settings.MEDIA_ROOT, "images")
 
-            # Ensure the directory exists
             if not os.path.exists(image_directory):
                 os.makedirs(image_directory)
 
             image_path = os.path.join(image_directory, image.name)
             
-            # Save the file manually
             with open(image_path, "wb+") as destination:
                 for chunk in image.chunks():
                     destination.write(chunk)
             
-            profile = Profile(title=title, position=position, role=role, user_id=request.user.id, image=f"images/{image.name}")
+            profile = Profile.objects.create(
+                title=title, 
+                position=position, 
+                role=role, 
+                user=request.user, 
+                image=f"images/{image.name}"
+            )
             profile.save()
 
-        messages.success(request,'Profile created Successfully')
+        messages.success(request, 'Profile created Successfully')
         return redirect('profile')
-    return render(request,'base/admin/profile.html')
+
+    users = User.objects.prefetch_related('profile').all()  # Fetch users with profiles
+    return render(request, 'base/admin/profile.html', {'users': users})
     
+
+@login_required(login_url='login')
+def dashboard(request):
+    users = User.objects.all()
+    return render(request,"base/admin/dashboard.html",{'users':users})
 
 def userDashboard(request):
     return render(request, 'base/user/user_dashboard.html')
+
+
+
+def delete_user(request, user_id):
+    try:
+        user = User.objects.get(id=user_id)
+        user.delete()
+        messages.success(request, "User deleted successfully!")
+    except User.DoesNotExist:
+        messages.error(request, "User not found!")
+    return redirect('dashboard')
+
+
+
+def edit_user(request, user_id):
+    user = get_object_or_404(User, id=user_id)
+        
+    return render(request, 'base/admin/profile.html', {'user': user})

@@ -11,4 +11,6 @@ urlpatterns = [
     path('forget-password/', views.forget_password, name='forget-password'),
     path('update-password/', views.update_password, name='update-password'),
     path('about/', views.about, name='about'),
+    path('delete-user/<int:user_id>/', views.delete_user, name='delete-user'),
+    path('edit-user/<int:user_id>/', views.edit_user, name='edit-user'),
 ]

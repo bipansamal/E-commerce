@@ -11,6 +11,11 @@ body{
     display: flex;
 
 }
+body .navbar.bg-light {
+    background-color: transparent !important;
+  }
+  
+
 
 #menu {
     background-color: #111827;
@@ -77,13 +82,13 @@ body{
 
 /* section2 */
 
-#interface{
-    width: calc(100% - 300px);
+#interfaced{
+
     margin-left: 300px;
     position: relative;
 }
 
-#interface .navigation{
+#interfaced .navigation{
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -94,7 +99,7 @@ body{
     width: calc(100% - 300px);
 }
 
-#interface .navigation .search{
+#interfaced .navigation .search{
     display: flex;
     justify-content: flex-start;
     align-items: center;
@@ -102,30 +107,30 @@ body{
     border: 1px solid #d7dbe6;
     border-radius: 4px;
 }
-#interface .navigation .search i{
+#interfaced .navigation .search i{
     margin-right: 14px;
 
 }
-#interface .navigation .search input{
+#interfaced .navigation .search input{
     border: none;
     outline:none;
     font-size: 14px
 }
 
-#interface .navigation .profile{
+#interfaced .navigation .profile{
     display: flex;
     justify-content: flex-start;
     align-items: center; 
 
 }
 
-#interface .navigation .profile i{
+#interfaced .navigation .profile i{
     margin-right: 20px;
     font-size: 19px;
     font-weight: 400 ;
 }
 
-#interface .navigation .profile img{
+#interfaced .navigation .profile img{
     width: 30px;
     height: 30px;
     object-fit: cover;
@@ -146,7 +151,7 @@ body{
     margin-right: 20px;
 }
 
-.i-name{
+.i-named{
     color: #444a53;
     padding: 30px 30px 0 30px;
     font-size: 24px;
@@ -154,7 +159,7 @@ body{
     margin-top: 70px;
 }
 
-.values{
+.valued{
     padding: 30px 30px 0 30px;
     display: flex;
     justify-content: space-between;
@@ -162,7 +167,7 @@ body{
     flex-wrap: wrap;
 }
 
-.values .val-box{
+.valued .val-box{
     background: #fff;
     width: 235px;
     padding: 16px 20px;
@@ -172,7 +177,7 @@ body{
     align-items: center;
 }
 
-.values .val-box i{
+.valued .val-box i{
     font-size: 25px;
     width: 60px;
     height: 60px;
@@ -182,24 +187,24 @@ body{
     color: #fff;
     margin-right: 15px;
 }
-.values .val-box:nth-child(1) i{
+.valued .val-box:nth-child(1) i{
     background: #7b74EC;
 }
-.values .val-box:nth-child(2) i{
+.valued .val-box:nth-child(2) i{
     background: #5C8AF0;
 }
-.values .val-box:nth-child(3) i{
+.valued .val-box:nth-child(3) i{
     background: #E45D99;
 }
-.values .val-box:nth-child(4) i{
+.valued .val-box:nth-child(4) i{
     background: #74daec;
 }
 
-.values .val-box h3{
+.valued .val-box h3{
     font-size: 18px;
     font-weight: 600;
 }
-.values .val-box span{
+.valued .val-box span{
     font-size: 15px;
     color: #828997;
 }
@@ -347,8 +352,8 @@ tbody tr td{
         border-collapse: collapse;
     }
 
-    
 }
+
 
 
 /*  this is for mobile */
